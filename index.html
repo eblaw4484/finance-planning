@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Your Firm Name] | Plan today. Prosper tomorrow.</title>
+<meta name="description" content="Personalised financial planning for working professionals and families: retirement, investments, insurance and wealth protection. Book a free consultation.">
+<meta name="theme-color" content="#0B2545">
+
+<!-- Open Graph / social sharing (replace URL and image) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="[Your Firm Name] | Plan today. Prosper tomorrow.">
+<meta property="og:description" content="Clear, personal financial planning for you and your family. Book a free consultation.">
+<meta property="og:url" content="https://www.example.com/">
+<meta property="og:image" content="https://www.example.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicon placeholder (inline SVG; swap for your own .ico/.png) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Cpath d='M16 44l12-14 8 8 14-18' fill='none' stroke='%2313A579' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================================
+   1. EDITABLE DESIGN SETTINGS (colours, fonts)
+   Business name, contact details and testimonials are edited directly in
+   the HTML below (search for "EDIT:"). The form endpoint is FORM_ACTION
+   in the <script> at the bottom of the page.
+   ===================================================================== */
+:root{
+  --navy:#0B2545;          /* primary */
+  --navy-soft:#16365f;
+  --emerald:#13A579;       /* accent (fills, buttons, decoration) */
+  --emerald-dark:#0B7A57;  /* accent for TEXT on light backgrounds (AA contrast) */
+  --bg:#F8F7F3;            /* soft off-white */
+  --surface:#FFFFFF;
+  --text:#2A3547;
+  --muted:#566275;
+  --line:#E3E1D9;
+  --error:#B3261E;
+  --font-head:'Playfair Display',Georgia,'Times New Roman',serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(11,37,69,.08);
+  --nav-h:68px;
+}
+
+/* =====================================================================
+   2. BASE
+   ===================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{margin:0;font-family:var(--font-body);font-size:1.0625rem;line-height:1.65;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-head);color:var(--navy);line-height:1.2;margin:0 0 .6em}
+h1{font-size:clamp(2.2rem,6.5vw,3.8rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.75rem,4.5vw,2.5rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+a{color:var(--emerald-dark)}
+img,svg{max-width:100%;display:block}
+.container{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+section{padding:clamp(4rem,9vw,7rem) 0}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald-dark);margin-bottom:.8rem}
+.section-head{max-width:620px;margin-bottom:2.5rem}
+.section-head.center{margin-inline:auto;text-align:center}
+.section-head p{color:var(--muted)}
+
+/* Visible focus for keyboard users */
+:focus-visible{outline:3px solid var(--emerald);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:.7rem 1rem;z-index:200}
+.skip:focus{left:0}
+
+/* =====================================================================
+   3. BUTTONS
+   ===================================================================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:600 1rem var(--font-body);padding:.9rem 1.6rem;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.btn-primary{background:var(--emerald);color:var(--navy)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(19,165,121,.35);background:#17b887}
+.btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-secondary:hover{background:rgba(255,255,255,.12);border-color:#fff;transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn[disabled]{opacity:.75;cursor:progress;transform:none;box-shadow:none}
+
+/* =====================================================================
+   4. NAVIGATION (sticky)
+   ===================================================================== */
+.nav{position:sticky;top:0;z-index:100;height:var(--nav-h);background:rgba(11,37,69,.97);backdrop-filter:blur(8px);color:#fff}
+.nav .container{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-family:var(--font-head);font-weight:700;font-size:1.2rem}
+.logo{width:34px;height:34px;flex:none}
+.nav-links{display:none;list-style:none;margin:0;padding:0;gap:1.8rem;align-items:center}
+.nav-links a{color:#E6ECF4;text-decoration:none;font-weight:500;font-size:.97rem;padding:.3rem 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+.nav-links a:hover,.nav-links a.active{color:#fff;border-color:var(--emerald)}
+.nav-links .btn{padding:.55rem 1.2rem;font-size:.92rem;color:var(--navy);border:2px solid transparent}
+.nav-links .btn:hover{color:var(--navy);border-color:transparent}
+.menu-btn{background:none;border:0;color:#fff;padding:.6rem;cursor:pointer;border-radius:8px}
+.menu-btn svg{width:26px;height:26px}
+/* Mobile menu panel */
+.nav-links.open{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:var(--nav-h);left:0;right:0;background:var(--navy);padding:.5rem 1.25rem 1.25rem;border-top:1px solid rgba(255,255,255,.12)}
+.nav-links.open a{display:block;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.nav-links.open .btn{margin-top:.8rem;text-align:center;border-bottom:2px solid transparent}
+@media(min-width:860px){
+  .menu-btn{display:none}
+  .nav-links{display:flex}
+}
+
+/* =====================================================================
+   5. HERO
+   ===================================================================== */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--navy) 0%,#123a6b 100%);padding:clamp(4.5rem,11vw,8rem) 0 clamp(3.5rem,8vw,6rem)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:560px;height:560px;right:-180px;top:-200px;background:radial-gradient(circle,rgba(19,165,121,.38),transparent 68%)}
+.hero::after{width:420px;height:420px;left:-160px;bottom:-220px;border:60px solid rgba(255,255,255,.04)}
+.hero .container{position:relative;z-index:1}
+.hero h1{color:#fff;max-width:14em}
+.hero .lead{font-size:clamp(1.05rem,2.4vw,1.25rem);max-width:36em;color:#DCE5F0}
+.hero .eyebrow{color:#5FDDB5}
+.cta-row{display:flex;flex-wrap:wrap;gap:.9rem;margin:2rem 0 3rem}
+.trust{list-style:none;margin:0;padding:1.75rem 0 0;border-top:1px solid rgba(255,255,255,.18);display:grid;gap:1.25rem;grid-template-columns:1fr}
+.trust li{display:flex;align-items:center;gap:.9rem}
+.trust svg{width:30px;height:30px;color:#5FDDB5;flex:none}
+.trust strong{display:block;font-family:var(--font-head);font-size:1.35rem;color:#fff;line-height:1.1}
+.trust span{font-size:.92rem;color:#C9D6E6}
+@media(min-width:700px){.trust{grid-template-columns:repeat(3,1fr)}}
+
+/* =====================================================================
+   6. TESTIMONIALS
+   ===================================================================== */
+.t-track{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem 1.25rem 1.5rem;margin-inline:-1.25rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.card{flex:0 0 85%;scroll-snap-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.75rem;box-shadow:var(--shadow);display:flex;flex-direction:column;margin:0}
+.stars{display:flex;gap:2px;color:#E0A100;margin-bottom:1rem}
+.stars svg{width:20px;height:20px}
+.card blockquote{margin:0 0 1.5rem;flex:1;font-size:1.02rem}
+.who{display:flex;align-items:center;gap:.85rem}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:600;font-family:var(--font-head);flex:none}
+.who b{display:block;color:var(--navy);line-height:1.3}
+.who small{color:var(--muted);font-size:.88rem}
+.placeholder-note{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.5rem}
+.swipe-hint{font-size:.85rem;color:var(--muted);text-align:center;margin:0}
+@media(min-width:900px){
+  .t-track{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:.5rem 0 1rem}
+  .card{flex:none}
+  .swipe-hint{display:none}
+}
+
+/* =====================================================================
+   7. ENQUIRY FORM
+   ===================================================================== */
+.enquiry{background:var(--surface);border-block:1px solid var(--line)}
+.form-wrap{display:grid;gap:2.5rem}
+.reassure{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.8rem}
+.reassure li{display:flex;gap:.7rem;align-items:flex-start}
+.reassure svg{width:22px;height:22px;color:var(--emerald-dark);flex:none;margin-top:3px}
+form{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.25rem,4vw,2.25rem);display:grid;gap:1.15rem}
+.row{display:grid;gap:1.15rem}
+.field label{display:block;font-weight:600;font-size:.94rem;color:var(--navy);margin-bottom:.35rem}
+.field label .opt{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;color:var(--text);background:#fff;border:1.5px solid #B9C0CB;border-radius:10px;padding:.8rem .95rem;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--emerald-dark);box-shadow:0 0 0 4px rgba(19,165,121,.22)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--error)}
+.err{display:none;color:var(--error);font-size:.88rem;margin-top:.35rem;font-weight:500}
+.field.invalid .err{display:block}
+.check{display:flex;gap:.7rem;align-items:flex-start}
+.check input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--emerald-dark)}
+.check label{font-weight:400;font-size:.94rem;color:var(--text);margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden} /* honeypot: hidden from humans */
+.spinner{width:18px;height:18px;border:3px solid rgba(11,37,69,.3);border-top-color:var(--navy);border-radius:50%;animation:spin .8s linear infinite;display:none}
+.loading .spinner{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{border-radius:12px;padding:1rem 1.15rem;font-weight:500;display:none}
+.status.ok{display:block;background:#E5F6EF;color:#0A5A40;border:1px solid #9ADBC3}
+.status.fail{display:block;background:#FCEBEA;color:#8C1D18;border:1px solid #F0B4B0}
+.privacy-note{font-size:.85rem;color:var(--muted);margin:0}
+@media(min-width:640px){.row.two{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.form-wrap{grid-template-columns:.8fr 1.2fr;align-items:start}}
+
+/* =====================================================================
+   8. FOOTER
+   ===================================================================== */
+footer{background:var(--navy);color:#C9D6E6;padding:4rem 0 2rem;font-size:.97rem}
+footer a{color:#E6ECF4}
+footer a:hover{color:#fff}
+footer h3{color:#fff;font-size:1.05rem;font-family:var(--font-body);font-weight:600;letter-spacing:.04em;margin-bottom:1rem}
+.f-grid{display:grid;gap:2.25rem;grid-template-columns:1fr}
+.f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.f-grid a{text-decoration:none}
+.f-grid a:hover{text-decoration:underline}
+footer address{font-style:normal;display:grid;gap:.5rem}
+.social{display:flex;gap:.7rem;margin-top:1.25rem}
+.social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:background .2s,transform .2s}
+.social a:hover{background:var(--emerald);color:var(--navy);transform:translateY(-2px)}
+.social svg{width:20px;height:20px}
+.disclaimer{margin-top:2.75rem;padding-top:1.75rem;border-top:1px solid rgba(255,255,255,.15);font-size:.88rem;color:#B6C4D6}
+.legal{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;font-size:.88rem;margin-top:1.25rem}
+.legal nav{display:flex;gap:1.25rem}
+@media(min-width:700px){.f-grid{grid-template-columns:1.4fr 1fr 1.4fr}}
+
+/* =====================================================================
+   9. SCROLL REVEAL + REDUCED MOTION
+   Content is visible by default; the .js class (added by script) enables the effect.
+   ===================================================================== */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .js .reveal{opacity:1;transform:none}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- Reusable SVG symbols (inline, no external requests) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#13A579"/><path d="M16 44l12-14 8 8 14-18" fill="none" stroke="#0B2545" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<!-- ============================ NAVIGATION ============================ -->
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="[Your Firm Name] home">
+      <!-- EDIT: replace this logo placeholder with your own logo -->
+      <svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg>
+      <span>[Your Firm Name]</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-primary" href="#contact">Book a Free Consultation</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="container">
+    <span class="eyebrow">Plan today. Prosper tomorrow.</span>
+    <h1 id="hero-title">Take control of your financial future.</h1>
+    <p class="lead">We build personalised financial plans around your life, so you can feel confident about retirement, investments, insurance and protecting what matters most.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contact">Book a Free Consultation</a>
+      <a class="btn btn-secondary" href="#testimonials" id="howWeHelp">How We Help</a>
+    </div>
+    <!-- EDIT: trust indicators -->
+    <ul class="trust" aria-label="Why clients trust us">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.5.2 4.5 2.4 4.5 5.3"/></svg>
+        <div><strong>500+</strong><span>families helped</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <div><strong>15 years'</strong><span>experience</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8-7.5 9.5-4.4-1.500-7.500-5.100-7.500-9.500V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>
+        <div><strong>Independent</strong><span>advice, always</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========================== TESTIMONIALS ========================== -->
+<section id="testimonials" aria-labelledby="t-title">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Client stories</span>
+      <h2 id="t-title">What our clients say</h2>
+      <p>Real conversations, clear plans and lasting peace of mind.</p>
+    </div>
+
+    <!-- EDIT: replace each placeholder testimonial (quote, name, role, initials) -->
+    <div class="t-track reveal" role="list" tabindex="0" aria-label="Client testimonials, scroll sideways to see more">
+      <figure class="card" role="listitem">
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <blockquote>"[PLACEHOLDER] They explained our retirement options in plain English and built a plan we actually understand. We finally feel on track."</blockquote>
+        <figcaption class="who"><span class="avatar" aria-hidden="true">SM</span><span><b>Sarah M.</b><small>Teacher, Manchester</small></span></figcaption>
+      </figure>
+      <figure class="card" role="listitem">
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <blockquote>"[PLACEHOLDER] No pressure, no jargon. Just honest advice that helped us protect our family and start saving for our kids' education."</blockquote>
+        <figcaption class="who"><span class="avatar" aria-hidden="true">DK</span><span><b>David &amp; Priya K.</b><small>Parents, Bristol</small></span></figcaption>
+      </figure>
+      <figure class="card" role="listitem">
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <blockquote>"[PLACEHOLDER] As a business owner I had no idea where to start. They reviewed everything and gave me a clear, simple path forward."</blockquote>
+        <figcaption class="who"><span class="avatar" aria-hidden="true">JT</span><span><b>James T.</b><small>Business owner, Leeds</small></span></figcaption>
+      </figure>
+    </div>
+    <p class="swipe-hint" aria-hidden="true">Swipe to read more →</p>
+    <p class="placeholder-note">Sample testimonials shown for layout only. Replace with real client feedback (with permission).</p>
+  </div>
+</section>
+
+<!-- ========================== ENQUIRY FORM ========================== -->
+<section class="enquiry" id="contact" aria-labelledby="form-title">
+  <div class="container form-wrap">
+    <div class="reveal">
+      <span class="eyebrow">Get started</span>
+      <h2 id="form-title">Book your free consultation</h2>
+      <p>Tell us a little about what you'd like to achieve. We'll get back to you within one working day to arrange a relaxed, no-obligation chat.</p>
+      <ul class="reassure">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Free, with no obligation</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Plain-English advice, no jargon</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Your details are kept confidential</span></li>
+      </ul>
+    </div>
+
+    <form id="enquiryForm" class="reveal" novalidate>
+      <!-- Honeypot: real people never see or fill this. Bots often do. -->
+      <div class="hp" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="row two">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-err">
+          <p class="err" id="name-err">Please tell us your name.</p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-err">
+          <p class="err" id="email-err">Please enter a valid email, like name@example.com.</p>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required aria-describedby="phone-err">
+          <p class="err" id="phone-err">Please enter a phone number we can reach you on.</p>
+        </div>
+        <div class="field">
+          <label for="goal">Main goal</label>
+          <select id="goal" name="goal" required aria-describedby="goal-err">
+            <option value="">Select a goal…</option>
+            <option>Retirement planning</option>
+            <option>Investment</option>
+            <option>Insurance</option>
+            <option>Education funding</option>
+            <option>Wealth protection</option>
+            <option>Other</option>
+          </select>
+          <p class="err" id="goal-err">Please choose the goal that matters most.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="time">Preferred contact time</label>
+        <select id="time" name="contact_time" required aria-describedby="time-err">
+          <option value="">Select a time…</option>
+          <option>Morning (9am – 12pm)</option>
+          <option>Afternoon (12pm – 5pm)</option>
+          <option>Evening (5pm – 7pm)</option>
+          <option>Anytime</option>
+        </select>
+        <p class="err" id="time-err">Please choose a time that suits you.</p>
+      </div>
+
+      <div class="field">
+        <label for="message">Message <span class="opt">(optional)</span></label>
+        <textarea id="message" name="message" placeholder="Anything you'd like us to know beforehand?"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="check">
+          <input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consent-err">
+          <label for="consent">I agree to be contacted about my enquiry. See our <a href="#" >Privacy Policy</a>.</label>
+        </div>
+        <p class="err" id="consent-err">Please tick this box so we can get in touch.</p>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite" tabindex="-1"></div>
+
+      <button type="submit" class="btn btn-primary" id="submitBtn">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="submitLabel">Request my free consultation</span>
+      </button>
+      <p class="privacy-note">We'll never share your details. No spam, ever.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="[Your Firm Name] back to top" style="margin-bottom:1rem">
+          <svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><span>[Your Firm Name]</span>
+        </a>
+        <p>Independent, personalised financial planning for working professionals and families. Plan today. Prosper tomorrow.</p>
+        <div class="social">
+          <!-- EDIT: social links -->
+          <a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4V21H3zM9.75 9.75h3.8v1.6h.06c.53-1 1.82-2.050 3.75-2.050 4 0 4.740 2.630 4.740 6.050V21h-4v-4.950c0-1.180-.02-2.700-1.650-2.700-1.650 0-1.900 1.290-1.900 2.620V21h-4z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.500 21v-8h2.700l.4-3.200h-3.100V7.800c0-.9.3-1.500 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.500-4 4.100v2.400H7.700V13h2.700v8z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Quick links</h3>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Book a consultation</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact us</h3>
+        <!-- EDIT: contact details -->
+        <address>
+          <span>12 Example Street, Your City, AB1 2CD</span>
+          <a href="tel:+440000000000">+44 (0)00 0000 0000</a>
+          <a href="mailto:hello@example.com">hello@example.com</a>
+          <span>Office hours: Mon–Fri, 9am–5:30pm</span>
+        </address>
+      </div>
+    </div>
+
+    <p class="disclaimer">This website is for general information only and does not constitute financial advice. Past performance is not indicative of future results. Please speak to a licensed financial adviser before making any decisions.</p>
+
+    <div class="legal">
+      <span>&copy; <span id="year">2026</span> [Your Firm Name]. All rights reserved.</span>
+      <nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Terms</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   EDITABLE SETTINGS
+   FORM_ACTION: change this to your form endpoint.
+     - Formspree: create a form at formspree.io and paste its URL,
+       e.g. "https://formspree.io/f/abcdwxyz"
+     - While it still contains "YOUR_FORM_ID", the form runs in DEMO
+       mode: it shows the success message but sends nothing.
+   ===================================================================== */
+const FORM_ACTION = "https://formspree.io/f/YOUR_FORM_ID";
+
+/* ---------- Footer year ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- Mobile menu ---------- */
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+function setMenu(open){
+  navLinks.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- Highlight current section in nav ---------- */
+const navAnchors = [...navLinks.querySelectorAll('a:not(.btn)')];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+['top','testimonials','contact'].forEach(id => spy.observe(document.getElementById(id)));
+
+/* ---------- Scroll reveal ---------- */
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); } });
+  }, { threshold: .12 });
+  reveals.forEach(el => io.observe(el));
+} else { reveals.forEach(el => el.classList.add('in')); }
+
+/* ---------- Form validation + submit ---------- */
+const form = document.getElementById('enquiryForm');
+const statusBox = document.getElementById('status');
+const submitBtn = document.getElementById('submitBtn');
+const submitLabel = document.getElementById('submitLabel');
+
+const rules = {
+  name:    v => v.trim().length >= 2,
+  email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+  phone:   v => v.replace(/\D/g, '').length >= 7 && /^[+\d\s()\-.]+$/.test(v.trim()),
+  goal:    v => v !== '',
+  time:    v => v !== '',
+  consent: (v, el) => el.checked
+};
+
+function validateField(id){
+  const el = document.getElementById(id);
+  const ok = rules[id](el.value, el);
+  el.closest('.field').classList.toggle('invalid', !ok);
+  el.setAttribute('aria-invalid', !ok);
+  return ok;
+}
+Object.keys(rules).forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('blur', () => validateField(id));
+  el.addEventListener('input', () => { if (el.closest('.field').classList.contains('invalid')) validateField(id); });
+  el.addEventListener('change', () => { if (el.closest('.field').classList.contains('invalid')) validateField(id); });
+});
+
+function showStatus(type, msg){
+  statusBox.className = 'status ' + type;
+  statusBox.textContent = msg;
+  statusBox.focus();
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  statusBox.className = 'status';
+
+  // Validate everything; focus the first problem
+  const results = Object.keys(rules).map(id => [id, validateField(id)]);
+  const firstBad = results.find(r => !r[1]);
+  if (firstBad) { document.getElementById(firstBad[0]).focus(); return; }
+
+  // Honeypot: silently pretend success to bots
+  if (form.elements['_gotcha'].value) { showStatus('ok', 'Thank you! We\'ll be in touch soon.'); form.reset(); return; }
+
+  submitBtn.disabled = true;
+  form.classList.add('loading');
+  submitLabel.textContent = 'Sending…';
+
+  try {
+    if (FORM_ACTION.includes('YOUR_FORM_ID')) {
+      // DEMO MODE: no real endpoint configured yet
+      await new Promise(r => setTimeout(r, 900));
+      console.info('Demo mode: set FORM_ACTION to send real submissions.');
+    } else {
+      const res = await fetch(FORM_ACTION, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      if (!res.ok) throw new Error('Request failed: ' + res.status);
+    }
+    showStatus('ok', 'Thank you! Your request has been received. We\'ll be in touch within one working day.');
+    form.reset();
+  } catch (err) {
+    showStatus('fail', 'Sorry, something went wrong and your message wasn\'t sent. Please try again, or call us on the number below.');
+  } finally {
+    submitBtn.disabled = false;
+    form.classList.remove('loading');
+    submitLabel.textContent = 'Request my free consultation';
+  }
+});
+</script>
+</body>
+</html>
